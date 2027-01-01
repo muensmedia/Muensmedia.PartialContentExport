@@ -1,0 +1,39 @@
+##
+# What an import came to
+#
+prototype(Muensmedia.PartialContentExport:Component.Report) < prototype(Neos.Fusion:Component) {
+  /// ImportReport, NULL if it did not run through
+  report = null
+  problems = ${[]}
+  /// message of an unexpected error
+  failure = null
+  workspaceName = ''
+
+  renderer = afx`
+    <Neos.Fusion:Fragment @if={props.report}>
+      <p class="ui-message ui-tone--success">
+        {I18n.translate('report.done', null, [props.report.created, props.report.updated, props.report.unchanged, props.workspaceName], 'Main', 'Muensmedia.PartialContentExport')}
+      </p>
+      <p>{I18n.translate('report.publish', null, [], 'Main', 'Muensmedia.PartialContentExport')}</p>
+      <p>
+        <a class="ui-button ui-button--primary" href="/neos/management/workspaces">
+          {I18n.translate('report.workspaces', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+        </a>
+      </p>
+      <ul class="content-transfer-problems">
+        <Neos.Fusion:Loop items={props.report.warnings} itemName="warning">
+          <li class="ui-tone--warning">{String.htmlSpecialChars(warning)}</li>
+        </Neos.Fusion:Loop>
+      </ul>
+    </Neos.Fusion:Fragment>
+    <ul @if={Array.length(props.problems) > 0} class="content-transfer-problems" role="alert">
+      <li class="ui-tone--danger">{I18n.translate('report.nothing', null, [], 'Main', 'Muensmedia.PartialContentExport')}</li>
+      <Neos.Fusion:Loop items={props.problems} itemName="problem">
+        <li class="ui-tone--danger">{String.htmlSpecialChars(problem)}</li>
+      </Neos.Fusion:Loop>
+    </ul>
+    <p @if={props.failure} class="ui-message ui-tone--danger" role="alert">
+      {I18n.translate('report.failed', null, [props.workspaceName, String.htmlSpecialChars(props.failure)], 'Main', 'Muensmedia.PartialContentExport')}
+    </p>
+  `
+}

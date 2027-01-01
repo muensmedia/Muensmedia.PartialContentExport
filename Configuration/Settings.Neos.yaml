@@ -1,0 +1,24 @@
+Neos:
+  Neos:
+    modules:
+      administration:
+        submodules:
+          contentTransfer:
+            label: 'Muensmedia.PartialContentExport:Main:module.label'
+            description: 'Muensmedia.PartialContentExport:Main:module.description'
+            controller: 'Muensmedia\PartialContentExport\Controller\TransferController'
+            icon: 'fas fa-exchange-alt'
+            mainStylesheet: 'Lite'
+            additionalResources:
+              javaScripts:
+                ModuleUi: 'resource://Kiltau.ModuleUi/Public/Scripts/Main.js'
+              styleSheets:
+                ModuleUi: 'resource://Kiltau.ModuleUi/Public/Styles/Main.css'
+                ContentTransfer: 'resource://Muensmedia.PartialContentExport/Public/Module.css'
+
+    # the menu of the user interface translates the module label itself
+    userInterface:
+      translation:
+        autoInclude:
+          Muensmedia.PartialContentExport:
+            - Main

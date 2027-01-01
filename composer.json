@@ -19,7 +19,8 @@
         "php": "^8.4",
         "neos/neos": "^9.2",
         "neos/media": "^9.2",
-        "neos/contentrepository-export": "^9.2"
+        "neos/contentrepository-export": "^9.2",
+        "kiltau/module-ui": "^1.1"
     },
     "autoload": {
         "psr-4": {

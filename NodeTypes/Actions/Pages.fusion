@@ -1,0 +1,7 @@
+Muensmedia.PartialContentExport.TransferController.pages = Muensmedia.PartialContentExport:Component.PageFilter.Choices {
+  field = ${field}
+  chosen = ${chosen}
+  chosenPage = ${chosenPage}
+  pages = ${pages}
+  hasMore = ${hasMore}
+}

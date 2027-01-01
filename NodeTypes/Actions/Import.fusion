@@ -1,0 +1,18 @@
+Muensmedia.PartialContentExport.TransferController.import = Neos.Fusion:Case {
+  expired {
+    condition = ${error != null}
+    renderer = Kiltau.ModuleUi:Component.Message {
+      tone = 'danger'
+      text = ${I18n.translate('import.error.expired', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    }
+  }
+  report {
+    condition = true
+    renderer = Muensmedia.PartialContentExport:Component.Report {
+      report = ${report}
+      problems = ${problems}
+      failure = ${failure}
+      workspaceName = ${workspaceName}
+    }
+  }
+}

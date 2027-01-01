@@ -1,0 +1,45 @@
+##
+# The choice of a page. The list is loaded on its own, and again while a title is typed.
+#
+prototype(Muensmedia.PartialContentExport:Component.PageFilter) < prototype(Neos.Fusion:Component) {
+  /// name of the radio buttons, "page" or "target"
+  field = 'page'
+  /// the chosen id
+  chosen = ''
+  chosenPage = null
+
+  @private {
+    legend = ${I18n.translate('page.legend.' + props.field, null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    find = ${I18n.translate('page.find', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    pagesUri = Neos.Fusion:ActionUri {
+      action = 'pages'
+      format = 'htmx'
+      arguments.field = ${props.field}
+    }
+    listId = ${'content-transfer-' + props.field}
+  }
+
+  renderer = afx`
+    <fieldset class="ui-facet content-transfer-pages">
+      <legend>{private.legend}</legend>
+      <!-- not part of the form around it, so that Enter does not send it -->
+      <input
+        type="search"
+        form="content-transfer-none"
+        name="moduleArguments[find]"
+        autocomplete="off"
+        placeholder={private.find}
+        aria-label={private.find}
+        aria-controls={private.listId}
+        hx-get={private.pagesUri}
+        hx-trigger="input changed delay:300ms, search"
+        hx-target={'#' + private.listId}
+        hx-include="closest form"
+        hx-sync={'#' + private.listId + ':replace'}
+      />
+      <ul id={private.listId} hx-get={private.pagesUri} hx-trigger="load" hx-include="closest form">
+        <Muensmedia.PartialContentExport:Component.PageFilter.Choices field={props.field} chosen={props.chosen} chosenPage={props.chosenPage}/>
+      </ul>
+    </fieldset>
+  `
+}

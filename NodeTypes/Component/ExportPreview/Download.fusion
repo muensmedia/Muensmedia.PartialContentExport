@@ -1,0 +1,25 @@
+##
+# The download of an export in one format
+#
+prototype(Muensmedia.PartialContentExport:Component.ExportPreview.Download) < prototype(Neos.Fusion:Component) {
+  node = ''
+  workspace = 'live'
+  format = 'zip'
+  label = ''
+
+  @private {
+    uri = Neos.Fusion:ActionUri {
+      action = 'download'
+      format = 'download'
+      arguments {
+        node = ${props.node}
+        workspace = ${props.workspace}
+        format = ${props.format}
+      }
+    }
+  }
+
+  renderer = afx`
+    <a class="ui-button" download={true} href={private.uri}>{props.label}</a>
+  `
+}

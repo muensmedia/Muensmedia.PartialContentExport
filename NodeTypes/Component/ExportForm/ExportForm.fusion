@@ -1,0 +1,46 @@
+##
+# What to export. Every choice loads its preview.
+#
+prototype(Muensmedia.PartialContentExport:Component.ExportForm) < prototype(Neos.Fusion:Component) {
+  /// array<string,string> titles by workspace name
+  workspaces = ${{}}
+
+  @private {
+    previewUri = Neos.Fusion:ActionUri {
+      action = 'exportPreview'
+      format = 'htmx'
+    }
+    label = Neos.Fusion:DataStructure {
+      workspace = ${I18n.translate('export.workspace', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      live = ${I18n.translate('export.live', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      id = ${I18n.translate('export.id', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      show = ${I18n.translate('export.show', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    }
+  }
+
+  renderer = afx`
+    <form
+      class="ui-filter content-transfer-form"
+      hx-get={private.previewUri}
+      hx-trigger="change, submit"
+      hx-target="#content-transfer-preview"
+      hx-sync="this:replace"
+      hx-disinherit="*"
+    >
+      <label class="content-transfer-field" @if={Array.length(Array.keys(props.workspaces)) > 1}>
+        <span>{private.label.workspace}</span>
+        <select name="moduleArguments[workspace]">
+          <Neos.Fusion:Loop items={props.workspaces} itemName="title" itemKey="name">
+            <option value={name}>{name == 'live' ? private.label.live : String.htmlSpecialChars(title)}</option>
+          </Neos.Fusion:Loop>
+        </select>
+      </label>
+      <Muensmedia.PartialContentExport:Component.PageFilter field="page"/>
+      <label class="content-transfer-field">
+        <span>{private.label.id}</span>
+        <input type="text" name="moduleArguments[id]" autocomplete="off" spellcheck="false"/>
+      </label>
+      <button type="submit" class="ui-button content-transfer-form__submit">{private.label.show}</button>
+    </form>
+  `
+}

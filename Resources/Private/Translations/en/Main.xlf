@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="" product-name="Muensmedia.PartialContentExport" source-language="en" datatype="plaintext">
+    <body>
+      <trans-unit id="module.label" xml:space="preserve">
+        <source>Content transfer</source>
+      </trans-unit>
+
+      <trans-unit id="module.description" xml:space="preserve">
+        <source>Exports pages with everything below them, and imports them into a new workspace</source>
+      </trans-unit>
+
+      <trans-unit id="view.legend" xml:space="preserve">
+        <source>Direction</source>
+      </trans-unit>
+
+      <trans-unit id="view.export" xml:space="preserve">
+        <source>Export</source>
+      </trans-unit>
+
+      <trans-unit id="view.import" xml:space="preserve">
+        <source>Import</source>
+      </trans-unit>
+
+      <trans-unit id="page.legend.page" xml:space="preserve">
+        <source>Page to export</source>
+      </trans-unit>
+
+      <trans-unit id="page.legend.target" xml:space="preserve">
+        <source>Parent page</source>
+      </trans-unit>
+
+      <trans-unit id="page.find" xml:space="preserve">
+        <source>Find a page by title</source>
+      </trans-unit>
+
+      <trans-unit id="page.more" xml:space="preserve">
+        <source>Find the others by their title.</source>
+      </trans-unit>
+
+      <trans-unit id="export.workspace" xml:space="preserve">
+        <source>Workspace</source>
+      </trans-unit>
+
+      <trans-unit id="export.live" xml:space="preserve">
+        <source>Live</source>
+      </trans-unit>
+
+      <trans-unit id="export.id" xml:space="preserve">
+        <source>Or the id of any node</source>
+      </trans-unit>
+
+      <trans-unit id="export.show" xml:space="preserve">
+        <source>Preview</source>
+      </trans-unit>
+
+      <trans-unit id="export.choose" xml:space="preserve">
+        <source>Choose a page to see what its export holds.</source>
+      </trans-unit>
+
+      <trans-unit id="export.error.missing" xml:space="preserve">
+        <source>There is no node with this id here.</source>
+      </trans-unit>
+
+      <trans-unit id="export.error.root" xml:space="preserve">
+        <source>A root node cannot be exported.</source>
+      </trans-unit>
+
+      <trans-unit id="export.download" xml:space="preserve">
+        <source>Download as</source>
+      </trans-unit>
+
+      <trans-unit id="export.tooLargeForJson" xml:space="preserve">
+        <source>Too large for JSON, which is read into memory as a whole.</source>
+      </trans-unit>
+
+      <trans-unit id="export.missingAssets" xml:space="preserve">
+        <source>Assets which are missing and will not be exported: {0}</source>
+      </trans-unit>
+
+      <trans-unit id="export.outsideReferences" xml:space="preserve">
+        <source>References to nodes outside the export: {0}. The target needs these nodes.</source>
+      </trans-unit>
+
+      <trans-unit id="fact.format" xml:space="preserve">
+        <source>Format</source>
+      </trans-unit>
+
+      <trans-unit id="fact.pages" xml:space="preserve">
+        <source>Pages</source>
+      </trans-unit>
+
+      <trans-unit id="fact.contents" xml:space="preserve">
+        <source>Content elements</source>
+      </trans-unit>
+
+      <trans-unit id="fact.languages" xml:space="preserve">
+        <source>Languages</source>
+      </trans-unit>
+
+      <trans-unit id="fact.assets" xml:space="preserve">
+        <source>Assets</source>
+      </trans-unit>
+
+      <trans-unit id="state.new" xml:space="preserve">
+        <source>New</source>
+      </trans-unit>
+
+      <trans-unit id="state.changed" xml:space="preserve">
+        <source>Changed</source>
+      </trans-unit>
+
+      <trans-unit id="state.unchanged" xml:space="preserve">
+        <source>Unchanged</source>
+      </trans-unit>
+
+      <trans-unit id="state.conflict" xml:space="preserve">
+        <source>Another type here</source>
+      </trans-unit>
+
+      <trans-unit id="node.hidden" xml:space="preserve">
+        <source>Hidden</source>
+      </trans-unit>
+
+      <trans-unit id="node.truncated" xml:space="preserve">
+        <source>Only the first 500 nodes are listed, all are transferred.</source>
+      </trans-unit>
+
+      <trans-unit id="import.file" xml:space="preserve">
+        <source>ZIP, TAR, TAR.GZ, JSON or JSON.GZ file</source>
+      </trans-unit>
+
+      <trans-unit id="import.upload" xml:space="preserve">
+        <source>Upload and preview</source>
+      </trans-unit>
+
+      <trans-unit id="import.limit" xml:space="preserve">
+        <source>Up to {0}. Nothing is imported before you confirm.</source>
+      </trans-unit>
+
+      <trans-unit id="import.otherParent" xml:space="preserve">
+        <source>Put new pages below another page</source>
+      </trans-unit>
+
+      <trans-unit id="import.update" xml:space="preserve">
+        <source>Update the nodes which exist already: {0}</source>
+      </trans-unit>
+
+      <trans-unit id="import.run" xml:space="preserve">
+        <source>Import</source>
+      </trans-unit>
+
+      <trans-unit id="import.confirm" xml:space="preserve">
+        <source>Import into a new workspace? Assets are added to the media library right away.</source>
+      </trans-unit>
+
+      <trans-unit id="import.error.upload" xml:space="preserve">
+        <source>No file arrived. It may be too large.</source>
+      </trans-unit>
+
+      <trans-unit id="import.error.file" xml:space="preserve">
+        <source>This file cannot be imported.</source>
+      </trans-unit>
+
+      <trans-unit id="import.error.expired" xml:space="preserve">
+        <source>This upload is gone. Upload the file again.</source>
+      </trans-unit>
+
+      <trans-unit id="report.done" xml:space="preserve">
+        <source>Created {0}, updated {1}, unchanged {2} nodes in the workspace "{3}".</source>
+      </trans-unit>
+
+      <trans-unit id="report.publish" xml:space="preserve">
+        <source>Check the workspace, then publish or discard it.</source>
+      </trans-unit>
+
+      <trans-unit id="report.workspaces" xml:space="preserve">
+        <source>Go to workspaces</source>
+      </trans-unit>
+
+      <trans-unit id="report.nothing" xml:space="preserve">
+        <source>Nothing was imported.</source>
+      </trans-unit>
+
+      <trans-unit id="report.failed" xml:space="preserve">
+        <source>The import stopped. Discard the workspace "{0}" if it exists. {1}</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

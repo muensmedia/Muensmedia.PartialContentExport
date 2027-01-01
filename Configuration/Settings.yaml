@@ -1,0 +1,6 @@
+Muensmedia:
+  PartialContentExport:
+    # limit in bytes for the unpacked files of an upload in the backend module
+    maximumUnpackedSize: 536870912
+    # lower limit for a JSON file, which is read into memory as a whole
+    maximumJsonSize: 67108864

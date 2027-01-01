@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="" product-name="Muensmedia.PartialContentExport" source-language="en" target-language="de" datatype="plaintext">
+    <body>
+      <trans-unit id="module.label" xml:space="preserve">
+        <source>Content transfer</source>
+        <target state="translated">Inhalte übertragen</target>
+      </trans-unit>
+
+      <trans-unit id="module.description" xml:space="preserve">
+        <source>Exports pages with everything below them, and imports them into a new workspace</source>
+        <target state="translated">Exportiert Seiten mit allem darunter und importiert sie in einen neuen Arbeitsbereich</target>
+      </trans-unit>
+
+      <trans-unit id="view.legend" xml:space="preserve">
+        <source>Direction</source>
+        <target state="translated">Richtung</target>
+      </trans-unit>
+
+      <trans-unit id="view.export" xml:space="preserve">
+        <source>Export</source>
+        <target state="translated">Exportieren</target>
+      </trans-unit>
+
+      <trans-unit id="view.import" xml:space="preserve">
+        <source>Import</source>
+        <target state="translated">Importieren</target>
+      </trans-unit>
+
+      <trans-unit id="page.legend.page" xml:space="preserve">
+        <source>Page to export</source>
+        <target state="translated">Zu exportierende Seite</target>
+      </trans-unit>
+
+      <trans-unit id="page.legend.target" xml:space="preserve">
+        <source>Parent page</source>
+        <target state="translated">Übergeordnete Seite</target>
+      </trans-unit>
+
+      <trans-unit id="page.find" xml:space="preserve">
+        <source>Find a page by title</source>
+        <target state="translated">Seite nach Titel suchen</target>
+      </trans-unit>
+
+      <trans-unit id="page.more" xml:space="preserve">
+        <source>Find the others by their title.</source>
+        <target state="translated">Weitere finden Sie über ihren Titel.</target>
+      </trans-unit>
+
+      <trans-unit id="export.workspace" xml:space="preserve">
+        <source>Workspace</source>
+        <target state="translated">Arbeitsbereich</target>
+      </trans-unit>
+
+      <trans-unit id="export.live" xml:space="preserve">
+        <source>Live</source>
+        <target state="translated">Live</target>
+      </trans-unit>
+
+      <trans-unit id="export.id" xml:space="preserve">
+        <source>Or the id of any node</source>
+        <target state="translated">Oder die ID eines beliebigen Knotens</target>
+      </trans-unit>
+
+      <trans-unit id="export.show" xml:space="preserve">
+        <source>Preview</source>
+        <target state="translated">Vorschau</target>
+      </trans-unit>
+
+      <trans-unit id="export.choose" xml:space="preserve">
+        <source>Choose a page to see what its export holds.</source>
+        <target state="translated">Wählen Sie eine Seite, um zu sehen, was ihr Export enthält.</target>
+      </trans-unit>
+
+      <trans-unit id="export.error.missing" xml:space="preserve">
+        <source>There is no node with this id here.</source>
+        <target state="translated">Hier gibt es keinen Knoten mit dieser ID.</target>
+      </trans-unit>
+
+      <trans-unit id="export.error.root" xml:space="preserve">
+        <source>A root node cannot be exported.</source>
+        <target state="translated">Ein Wurzelknoten kann nicht exportiert werden.</target>
+      </trans-unit>
+
+      <trans-unit id="export.download" xml:space="preserve">
+        <source>Download as</source>
+        <target state="translated">Herunterladen als</target>
+      </trans-unit>
+
+      <trans-unit id="export.tooLargeForJson" xml:space="preserve">
+        <source>Too large for JSON, which is read into memory as a whole.</source>
+        <target state="translated">Zu groß für JSON, das als Ganzes in den Speicher gelesen wird.</target>
+      </trans-unit>
+
+      <trans-unit id="export.missingAssets" xml:space="preserve">
+        <source>Assets which are missing and will not be exported: {0}</source>
+        <target state="translated">Fehlende Dateien, die nicht exportiert werden: {0}</target>
+      </trans-unit>
+
+      <trans-unit id="export.outsideReferences" xml:space="preserve">
+        <source>References to nodes outside the export: {0}. The target needs these nodes.</source>
+        <target state="translated">Verweise auf Knoten außerhalb des Exports: {0}. Das Ziel braucht diese Knoten.</target>
+      </trans-unit>
+
+      <trans-unit id="fact.format" xml:space="preserve">
+        <source>Format</source>
+        <target state="translated">Format</target>
+      </trans-unit>
+
+      <trans-unit id="fact.pages" xml:space="preserve">
+        <source>Pages</source>
+        <target state="translated">Seiten</target>
+      </trans-unit>
+
+      <trans-unit id="fact.contents" xml:space="preserve">
+        <source>Content elements</source>
+        <target state="translated">Inhaltselemente</target>
+      </trans-unit>
+
+      <trans-unit id="fact.languages" xml:space="preserve">
+        <source>Languages</source>
+        <target state="translated">Sprachen</target>
+      </trans-unit>
+
+      <trans-unit id="fact.assets" xml:space="preserve">
+        <source>Assets</source>
+        <target state="translated">Dateien</target>
+      </trans-unit>
+
+      <trans-unit id="state.new" xml:space="preserve">
+        <source>New</source>
+        <target state="translated">Neu</target>
+      </trans-unit>
+
+      <trans-unit id="state.changed" xml:space="preserve">
+        <source>Changed</source>
+        <target state="translated">Geändert</target>
+      </trans-unit>
+
+      <trans-unit id="state.unchanged" xml:space="preserve">
+        <source>Unchanged</source>
+        <target state="translated">Unverändert</target>
+      </trans-unit>
+
+      <trans-unit id="state.conflict" xml:space="preserve">
+        <source>Another type here</source>
+        <target state="translated">Hier ein anderer Typ</target>
+      </trans-unit>
+
+      <trans-unit id="node.hidden" xml:space="preserve">
+        <source>Hidden</source>
+        <target state="translated">Versteckt</target>
+      </trans-unit>
+
+      <trans-unit id="node.truncated" xml:space="preserve">
+        <source>Only the first 500 nodes are listed, all are transferred.</source>
+        <target state="translated">Nur die ersten 500 Knoten sind aufgelistet, übertragen werden alle.</target>
+      </trans-unit>
+
+      <trans-unit id="import.file" xml:space="preserve">
+        <source>ZIP, TAR, TAR.GZ, JSON or JSON.GZ file</source>
+        <target state="translated">ZIP-, TAR-, TAR.GZ-, JSON- oder JSON.GZ-Datei</target>
+      </trans-unit>
+
+      <trans-unit id="import.upload" xml:space="preserve">
+        <source>Upload and preview</source>
+        <target state="translated">Hochladen und prüfen</target>
+      </trans-unit>
+
+      <trans-unit id="import.limit" xml:space="preserve">
+        <source>Up to {0}. Nothing is imported before you confirm.</source>
+        <target state="translated">Bis {0}. Importiert wird erst nach Ihrer Bestätigung.</target>
+      </trans-unit>
+
+      <trans-unit id="import.otherParent" xml:space="preserve">
+        <source>Put new pages below another page</source>
+        <target state="translated">Neue Seiten unter einer anderen Seite einfügen</target>
+      </trans-unit>
+
+      <trans-unit id="import.update" xml:space="preserve">
+        <source>Update the nodes which exist already: {0}</source>
+        <target state="translated">Bereits vorhandene Knoten aktualisieren: {0}</target>
+      </trans-unit>
+
+      <trans-unit id="import.run" xml:space="preserve">
+        <source>Import</source>
+        <target state="translated">Importieren</target>
+      </trans-unit>
+
+      <trans-unit id="import.confirm" xml:space="preserve">
+        <source>Import into a new workspace? Assets are added to the media library right away.</source>
+        <target state="translated">In einen neuen Arbeitsbereich importieren? Dateien werden sofort in die Medienbibliothek aufgenommen.</target>
+      </trans-unit>
+
+      <trans-unit id="import.error.upload" xml:space="preserve">
+        <source>No file arrived. It may be too large.</source>
+        <target state="translated">Es ist keine Datei angekommen. Vielleicht ist sie zu groß.</target>
+      </trans-unit>
+
+      <trans-unit id="import.error.file" xml:space="preserve">
+        <source>This file cannot be imported.</source>
+        <target state="translated">Diese Datei kann nicht importiert werden.</target>
+      </trans-unit>
+
+      <trans-unit id="import.error.expired" xml:space="preserve">
+        <source>This upload is gone. Upload the file again.</source>
+        <target state="translated">Dieser Upload ist nicht mehr da. Laden Sie die Datei erneut hoch.</target>
+      </trans-unit>
+
+      <trans-unit id="report.done" xml:space="preserve">
+        <source>Created {0}, updated {1}, unchanged {2} nodes in the workspace "{3}".</source>
+        <target state="translated">{0} Knoten angelegt, {1} aktualisiert, {2} unverändert im Arbeitsbereich „{3}“.</target>
+      </trans-unit>
+
+      <trans-unit id="report.publish" xml:space="preserve">
+        <source>Check the workspace, then publish or discard it.</source>
+        <target state="translated">Prüfen Sie den Arbeitsbereich, dann veröffentlichen oder verwerfen Sie ihn.</target>
+      </trans-unit>
+
+      <trans-unit id="report.workspaces" xml:space="preserve">
+        <source>Go to workspaces</source>
+        <target state="translated">Zu den Arbeitsbereichen</target>
+      </trans-unit>
+
+      <trans-unit id="report.nothing" xml:space="preserve">
+        <source>Nothing was imported.</source>
+        <target state="translated">Es wurde nichts importiert.</target>
+      </trans-unit>
+
+      <trans-unit id="report.failed" xml:space="preserve">
+        <source>The import stopped. Discard the workspace "{0}" if it exists. {1}</source>
+        <target state="translated">Der Import wurde abgebrochen. Verwerfen Sie den Arbeitsbereich „{0}“, falls vorhanden. {1}</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
