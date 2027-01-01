@@ -139,6 +139,10 @@ class Importer
                 $problems[sprintf('The parent of node "%s" does not exist, name one with --target', $node->id)] = true;
                 continue;
             }
+            if (!$this->allowsChild($contentRepository, $contentGraph, $parentId, $node->nodeType)) {
+                $problems[sprintf('Node type "%s" is not allowed below the parent "%s", name another one with --target', $node->nodeType, $parentId->value)] = true;
+                continue;
+            }
             $parentIds[$node->id] = $parentId->value;
         }
 
@@ -146,6 +150,26 @@ class Importer
             throw new ImportException(array_keys($problems));
         }
         return $parentIds;
+    }
+
+    /**
+     * Whether the constraints of the parent allow the type. Below a tethered node, such as a content collection, they
+     * are defined by the node above it. An unknown type is reported separately.
+     */
+    private function allowsChild(ContentRepository $contentRepository, ContentGraphInterface $contentGraph, NodeAggregateId $parentId, string $type): bool
+    {
+        $nodeTypeManager = $contentRepository->getNodeTypeManager();
+        $nodeType = $nodeTypeManager->getNodeType($type);
+        $parent = $contentGraph->findNodeAggregateById($parentId);
+        if ($nodeType === null || $parent === null) {
+            return true;
+        }
+        if ($parent->classification->isTethered() && $parent->nodeName !== null) {
+            foreach ($contentGraph->findParentNodeAggregates($parentId) as $grandparent) {
+                return $nodeTypeManager->isNodeTypeAllowedAsChildToTetheredNode($grandparent->nodeTypeName, $parent->nodeName, $nodeType->name);
+            }
+        }
+        return $nodeTypeManager->getNodeType($parent->nodeTypeName)?->allowsChildNodeType($nodeType) ?? true;
     }
 
     /**

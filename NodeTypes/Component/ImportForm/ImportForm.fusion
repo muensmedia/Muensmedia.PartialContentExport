@@ -1,0 +1,36 @@
+##
+# The upload of an export. Its preview is shown below, nothing is imported yet.
+#
+prototype(Muensmedia.PartialContentExport:Component.ImportForm) < prototype(Neos.Fusion:Component) {
+  /// as PHP writes it, such as "64M"
+  uploadLimit = ''
+
+  @private {
+    uploadUri = Neos.Fusion:ActionUri {
+      action = 'upload'
+      format = 'htmx'
+    }
+    label = Neos.Fusion:DataStructure {
+      file = ${I18n.translate('import.file', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      upload = ${I18n.translate('import.upload', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    }
+  }
+
+  renderer = afx`
+    <form
+      class="ui-fields content-transfer-upload"
+      hx-post={private.uploadUri}
+      hx-encoding="multipart/form-data"
+      hx-target="#content-transfer-preview"
+      hx-disabled-elt="find button"
+      hx-disinherit="*"
+    >
+      <label>
+        <span>{private.label.file}</span>
+        <input type="file" name="moduleArguments[file]" accept=".zip,.tar,.gz,.tgz,.json" required={true}/>
+      </label>
+      <button type="submit" class="ui-button ui-button--primary">{private.label.upload}</button>
+      <span class="ui-subtle content-transfer-limit">{I18n.translate('import.limit', null, [props.uploadLimit], 'Main', 'Muensmedia.PartialContentExport')}</span>
+    </form>
+  `
+}

@@ -1,0 +1,24 @@
+# also the answer to an upload
+Muensmedia.PartialContentExport.TransferController.preview = Neos.Fusion:Case {
+  error {
+    condition = ${error != null}
+    renderer = Kiltau.ModuleUi:Component.Message {
+      tone = 'danger'
+      text = ${I18n.translate('import.error.' + error, null, [], 'Main', 'Muensmedia.PartialContentExport') + (message ? ' ' + message : '')}
+    }
+  }
+  preview {
+    condition = true
+    renderer = Muensmedia.PartialContentExport:Component.ImportPreview {
+      token = ${token}
+      format = ${format}
+      target = ${target}
+      targetPage = ${targetPage}
+      problems = ${problems}
+      tree = ${tree}
+      existing = ${existing}
+      assetCount = ${assetCount}
+    }
+  }
+}
+Muensmedia.PartialContentExport.TransferController.upload < Muensmedia.PartialContentExport.TransferController.preview

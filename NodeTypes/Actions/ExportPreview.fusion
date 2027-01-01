@@ -1,0 +1,26 @@
+Muensmedia.PartialContentExport.TransferController.exportPreview = Neos.Fusion:Case {
+  error {
+    condition = ${error != null}
+    renderer = Kiltau.ModuleUi:Component.Empty {
+      text = ${I18n.translate('export.error.' + error, null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    }
+  }
+  nothing {
+    condition = ${tree == null}
+    renderer = Kiltau.ModuleUi:Component.Empty {
+      text = ${I18n.translate('export.choose', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    }
+  }
+  preview {
+    condition = true
+    renderer = Muensmedia.PartialContentExport:Component.ExportPreview {
+      node = ${node}
+      workspace = ${workspace}
+      tree = ${tree}
+      assets = ${assets}
+      outsideReferences = ${outsideReferences}
+      formats = ${formats}
+      isTooLargeForJson = ${isTooLargeForJson}
+    }
+  }
+}

@@ -1,0 +1,17 @@
+Muensmedia.PartialContentExport.TransferController.index = Neos.Fusion:Component {
+  // the choice of what to export starts in the sidebar, so phones show it too
+  renderer = afx`
+    <Kiltau.ModuleUi:Component.Module keepSidebar={true}>
+      <Neos.Fusion:Fragment @path="sidebar">
+        <Muensmedia.PartialContentExport:Component.Switch view={view}/>
+        <Muensmedia.PartialContentExport:Component.ExportForm @if={view == 'export'} workspaces={workspaces}/>
+      </Neos.Fusion:Fragment>
+      <Muensmedia.PartialContentExport:Component.ImportForm @if={view == 'import'} uploadLimit={uploadLimit}/>
+      <div aria-live="polite">
+        <div id="content-transfer-preview">
+          <Kiltau.ModuleUi:Component.Empty @if={view == 'export'} text={I18n.translate('export.choose', null, [], 'Main', 'Muensmedia.PartialContentExport')}/>
+        </div>
+      </div>
+    </Kiltau.ModuleUi:Component.Module>
+  `
+}

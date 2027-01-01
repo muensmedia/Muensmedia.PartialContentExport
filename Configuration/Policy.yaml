@@ -1,0 +1,11 @@
+privilegeTargets:
+  'Neos\Neos\Security\Authorization\Privilege\ModulePrivilege':
+    'Muensmedia.PartialContentExport:Backend.Module.Administration.ContentTransfer':
+      label: General access to the content transfer module
+      matcher: 'administration/contentTransfer'
+
+roles:
+  'Neos.Neos:Administrator':
+    privileges:
+      - privilegeTarget: 'Muensmedia.PartialContentExport:Backend.Module.Administration.ContentTransfer'
+        permission: GRANT

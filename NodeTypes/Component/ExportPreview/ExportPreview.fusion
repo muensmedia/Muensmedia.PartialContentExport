@@ -1,0 +1,47 @@
+##
+# What an export holds, and its downloads
+#
+prototype(Muensmedia.PartialContentExport:Component.ExportPreview) < prototype(Neos.Fusion:Component) {
+  node = ''
+  workspace = 'live'
+  tree = null
+  assets = null
+  outsideReferences = 0
+  formats = ${{}}
+  isTooLargeForJson = false
+
+  @private {
+    label = Neos.Fusion:DataStructure {
+      pages = ${I18n.translate('fact.pages', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      contents = ${I18n.translate('fact.contents', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      languages = ${I18n.translate('fact.languages', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      assets = ${I18n.translate('fact.assets', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      download = ${I18n.translate('export.download', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    }
+  }
+
+  renderer = afx`
+    <div class="content-transfer-actions">
+      <span>{private.label.download}</span>
+      <Neos.Fusion:Loop items={props.formats} itemName="label" itemKey="extension">
+        <Muensmedia.PartialContentExport:Component.ExportPreview.Download node={props.node} workspace={props.workspace} format={extension} label={label}/>
+      </Neos.Fusion:Loop>
+    </div>
+    <p @if={props.isTooLargeForJson} class="ui-subtle">
+      {I18n.translate('export.tooLargeForJson', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    </p>
+    <dl class="ui-facts">
+      <div><dt>{private.label.pages}</dt><dd>{props.tree.documents}</dd></div>
+      <div><dt>{private.label.contents}</dt><dd>{props.tree.contents}</dd></div>
+      <div @if={Array.length(props.tree.languages) > 0}><dt>{private.label.languages}</dt><dd>{Array.join(props.tree.languages, ', ')}</dd></div>
+      <div><dt>{private.label.assets}</dt><dd>{props.assets.count}{props.assets.count > 0 ? ' (' + props.assets.size + ')' : ''}</dd></div>
+    </dl>
+    <p @if={props.assets.missing > 0} class="ui-message ui-tone--warning">
+      {I18n.translate('export.missingAssets', null, [props.assets.missing], 'Main', 'Muensmedia.PartialContentExport')}
+    </p>
+    <p @if={props.outsideReferences > 0} class="ui-message ui-tone--warning">
+      {I18n.translate('export.outsideReferences', null, [props.outsideReferences], 'Main', 'Muensmedia.PartialContentExport')}
+    </p>
+    <Muensmedia.PartialContentExport:Component.Nodes tree={props.tree}/>
+  `
+}

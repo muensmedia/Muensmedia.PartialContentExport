@@ -1,0 +1,34 @@
+##
+# The nodes of an export as a tree, each with what an import would do to it
+#
+prototype(Muensmedia.PartialContentExport:Component.Nodes) < prototype(Neos.Fusion:Component) {
+  /// as Preview.tree() returns it
+  tree = null
+
+  renderer = afx`
+    <ul class="ui-rows">
+      <Neos.Fusion:Loop items={props.tree.rows} itemName="row">
+        <Kiltau.ModuleUi:Component.Row depth={row.depth}>
+          <span class="ui-title">
+            <i class={'fas fa-' + (row.isDocument ? 'file' : 'cube')} aria-hidden="true"></i>
+            <span>{String.htmlSpecialChars(row.label || row.type)}</span>
+            <span @if={row.label} class="ui-subtle">{String.htmlSpecialChars(row.type)}</span>
+          </span>
+          <span class="ui-meta">
+            <Kiltau.ModuleUi:Component.Status @if={row.isHidden} label={I18n.translate('node.hidden', null, [], 'Main', 'Muensmedia.PartialContentExport')} tone="warning"/>
+            <Neos.Fusion:Loop items={row.languages} itemName="language">
+              <Kiltau.ModuleUi:Component.Badge label={language}/>
+            </Neos.Fusion:Loop>
+            <Kiltau.ModuleUi:Component.Status
+              @if={row.state}
+              label={I18n.translate('state.' + row.state, null, [], 'Main', 'Muensmedia.PartialContentExport')}
+              tone={row.state == 'new' ? 'success' : (row.state == 'changed' ? 'info' : (row.state == 'conflict' ? 'danger' : 'muted'))}
+            />
+          </span>
+          <span @if={Array.length(row.changes) > 0} class="ui-subtle content-transfer-changes">{String.htmlSpecialChars(Array.join(row.changes, ', '))}</span>
+        </Kiltau.ModuleUi:Component.Row>
+      </Neos.Fusion:Loop>
+    </ul>
+    <p @if={props.tree.isTruncated} class="ui-subtle">{I18n.translate('node.truncated', null, [], 'Main', 'Muensmedia.PartialContentExport')}</p>
+  `
+}

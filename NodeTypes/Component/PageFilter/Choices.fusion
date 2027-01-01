@@ -1,0 +1,24 @@
+##
+# The pages listed by a PageFilter. The chosen one stays listed and checked.
+#
+prototype(Muensmedia.PartialContentExport:Component.PageFilter.Choices) < prototype(Neos.Fusion:Component) {
+  field = 'page'
+  chosen = ''
+  chosenPage = null
+  pages = ${{}}
+  hasMore = false
+
+  renderer = afx`
+    <Kiltau.ModuleUi:Component.Choice
+      @if={props.chosenPage}
+      name={'moduleArguments[' + props.field + ']'}
+      optionValue={props.chosenPage.id}
+      label={props.chosenPage.label}
+      isChecked={true}
+    />
+    <Neos.Fusion:Loop items={props.pages} itemName="label" itemKey="id">
+      <Kiltau.ModuleUi:Component.Choice name={'moduleArguments[' + props.field + ']'} optionValue={id} label={label} isChecked={id == props.chosen}/>
+    </Neos.Fusion:Loop>
+    <li @if={props.hasMore} class="content-transfer-note">{I18n.translate('page.more', null, [], 'Main', 'Muensmedia.PartialContentExport')}</li>
+  `
+}

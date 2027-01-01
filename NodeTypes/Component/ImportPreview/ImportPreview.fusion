@@ -1,0 +1,87 @@
+##
+# What an upload holds, what importing it would do, and the button that does it
+#
+prototype(Muensmedia.PartialContentExport:Component.ImportPreview) < prototype(Neos.Fusion:Component) {
+  token = ''
+  /// label of the format of the upload
+  format = ''
+  /// id of the parent for new top level nodes, empty for the one of the source
+  target = ''
+  targetPage = null
+  problems = ${[]}
+  tree = null
+  /// nodes of the upload which are here already
+  existing = 0
+  assetCount = 0
+
+  @private {
+    importUri = Neos.Fusion:ActionUri {
+      action = 'import'
+      format = 'htmx'
+    }
+    previewUri = Neos.Fusion:ActionUri {
+      action = 'preview'
+      format = 'htmx'
+      arguments.token = ${props.token}
+    }
+    label = Neos.Fusion:DataStructure {
+      format = ${I18n.translate('fact.format', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      pages = ${I18n.translate('fact.pages', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      contents = ${I18n.translate('fact.contents', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      languages = ${I18n.translate('fact.languages', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      assets = ${I18n.translate('fact.assets', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      new = ${I18n.translate('state.new', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      changed = ${I18n.translate('state.changed', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      unchanged = ${I18n.translate('state.unchanged', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      otherParent = ${I18n.translate('import.otherParent', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      import = ${I18n.translate('import.run', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+      confirm = ${I18n.translate('import.confirm', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    }
+  }
+
+  renderer = afx`
+    <dl class="ui-facts">
+      <div><dt>{private.label.format}</dt><dd>{props.format}</dd></div>
+      <div><dt>{private.label.pages}</dt><dd>{props.tree.documents}</dd></div>
+      <div><dt>{private.label.contents}</dt><dd>{props.tree.contents}</dd></div>
+      <div @if={Array.length(props.tree.languages) > 0}><dt>{private.label.languages}</dt><dd>{Array.join(props.tree.languages, ', ')}</dd></div>
+      <div><dt>{private.label.assets}</dt><dd>{props.assetCount}</dd></div>
+      <div><dt>{private.label.new}</dt><dd>{props.tree.states.new}</dd></div>
+      <div><dt>{private.label.changed}</dt><dd>{props.tree.states.changed}</dd></div>
+      <div><dt>{private.label.unchanged}</dt><dd>{props.tree.states.unchanged}</dd></div>
+    </dl>
+
+    <ul @if={Array.length(props.problems) > 0} class="content-transfer-problems" role="alert">
+      <Neos.Fusion:Loop items={props.problems} itemName="problem">
+        <li class="ui-tone--danger">{String.htmlSpecialChars(problem)}</li>
+      </Neos.Fusion:Loop>
+    </ul>
+
+    <details class="content-transfer-target" open={props.target != ''}>
+      <summary>{private.label.otherParent}</summary>
+      <form class="ui-filter" hx-get={private.previewUri} hx-trigger="change" hx-target="#content-transfer-preview" hx-sync="this:replace" hx-disinherit="*">
+        <Muensmedia.PartialContentExport:Component.PageFilter field="target" chosen={props.target} chosenPage={props.targetPage}/>
+      </form>
+    </details>
+
+    <form
+      class="content-transfer-run"
+      hx-post={private.importUri}
+      hx-target="#content-transfer-preview"
+      hx-disabled-elt="find button"
+      hx-confirm={private.label.confirm}
+      data-confirm-label={private.label.import}
+      hx-disinherit="*"
+    >
+      <input type="hidden" name="moduleArguments[token]" value={props.token}/>
+      <input type="hidden" name="moduleArguments[target]" value={props.target}/>
+      <label @if={props.existing > 0} class="content-transfer-check">
+        <input type="checkbox" name="moduleArguments[update]" value="1" required={true}/>
+        <span>{I18n.translate('import.update', null, [props.existing], 'Main', 'Muensmedia.PartialContentExport')}</span>
+      </label>
+      <button type="submit" class="ui-button ui-button--primary" disabled={Array.length(props.problems) > 0}>{private.label.import}</button>
+    </form>
+
+    <Muensmedia.PartialContentExport:Component.Nodes tree={props.tree}/>
+  `
+}

@@ -1,0 +1,106 @@
+/* The frame, the choices and the buttons come from Kiltau.ModuleUi. Written by hand, there is no build. */
+
+.neos.neos-module .content-transfer-field {
+  display: block;
+  margin: 0 0 var(--spacing-Full);
+
+  /* like the headings of the choices */
+  > span {
+    display: block;
+    margin-bottom: var(--spacing-Half);
+    padding-left: var(--text-inset);
+    color: var(--textSubtleLight);
+    font-size: 12px;
+    line-height: 20px;
+    text-transform: uppercase;
+  }
+
+  select,
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.neos.neos-module .content-transfer-pages input[type="search"] {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 var(--spacing-Half);
+}
+
+.neos.neos-module .content-transfer-note {
+  padding: var(--spacing-Half);
+  color: var(--textSubtleLight);
+  font-size: 12px;
+}
+
+.neos.neos-module .content-transfer-form__submit {
+  width: 100%;
+}
+
+.content-transfer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-Half);
+}
+
+.neos.neos-module .content-transfer-upload {
+  margin-bottom: var(--spacing-Full);
+
+  input[type="file"] {
+    width: 320px;
+    height: auto;
+  }
+
+  .content-transfer-limit {
+    align-self: center;
+  }
+}
+
+.neos.neos-module .content-transfer-problems {
+  margin: 0 0 var(--spacing-Full);
+  list-style: none;
+
+  li {
+    color: var(--tone);
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+}
+
+.neos.neos-module .content-transfer-target {
+  max-width: 420px;
+  margin-bottom: var(--spacing-Full);
+
+  summary {
+    margin-bottom: var(--spacing-Half);
+    cursor: pointer;
+  }
+}
+
+.neos.neos-module .content-transfer-run {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-Half) var(--spacing-Full);
+  margin: 0 0 var(--spacing-Full);
+}
+
+.neos.neos-module .content-transfer-check {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-Half);
+  margin: 0;
+
+  input {
+    margin: 0;
+  }
+}
+
+/* what differs, on a line of its own */
+.content-transfer-changes {
+  flex-basis: 100%;
+  font-size: 12px;
+}

@@ -1,0 +1,31 @@
+##
+# Between exporting and importing
+#
+prototype(Muensmedia.PartialContentExport:Component.Switch) < prototype(Neos.Fusion:Component) {
+  view = 'export'
+
+  @private {
+    i18n = ${I18n.id('').source('Main').package('Muensmedia.PartialContentExport')}
+    // not through i18n above, its calls share one object
+    legend = ${I18n.translate('view.legend', null, [], 'Main', 'Muensmedia.PartialContentExport')}
+    exportUri = Neos.Fusion:ActionUri {
+      action = 'index'
+      format = 'html'
+      arguments.view = 'export'
+    }
+    importUri = Neos.Fusion:ActionUri {
+      action = 'index'
+      format = 'html'
+      arguments.view = 'import'
+    }
+  }
+
+  renderer = afx`
+    <div class="ui-filter">
+      <Kiltau.ModuleUi:Component.Facet legend={private.legend}>
+        <Kiltau.ModuleUi:Component.ChoiceLink href={private.exportUri} isActive={props.view == 'export'} label={private.i18n.id('view.export').translate()}/>
+        <Kiltau.ModuleUi:Component.ChoiceLink href={private.importUri} isActive={props.view == 'import'} label={I18n.translate('view.import', null, [], 'Main', 'Muensmedia.PartialContentExport')}/>
+      </Kiltau.ModuleUi:Component.Facet>
+    </div>
+  `
+}

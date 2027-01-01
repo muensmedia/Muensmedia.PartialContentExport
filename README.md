@@ -46,6 +46,38 @@ write: node types, dimensions, parents and existing nodes.
 | `--dry-run`            | Only check                                                                     |
 | `--content-repository` | Default `default`                                                              |
 
+## Backend module
+
+Administrators find *Administration → Content transfer* in the backend.
+
+![The import preview of an uploaded ZIP file: counts of pages, content elements, languages and assets, a check box to update existing nodes, the import button, and a tree of the nodes, each marked as new, changed or unchanged, the changed ones with the names of what differs](Documentation/content-transfer.png)
+
+**Export:** choose a page, or enter the id of any node, and a workspace. The preview lists everything the export
+holds. Download it as ZIP, TAR, TAR.GZ, JSON or JSON.GZ. Each format carries the content, all languages and the assets.
+
+**Import:** upload one of these files. The format is detected from its content. The preview marks each node as new,
+changed or unchanged and lists what would prevent the import. Nodes which exist already are only updated if you tick
+the box. The content goes into a new workspace, to be published or discarded in the workspace module. Assets are added
+to the media library right away.
+
+The preview compares properties, references and visibility, not the order of nodes.
+
+An upload can be as large as PHP (`upload_max_filesize`, `post_max_size`) and the web server allow. Its unpacked files
+are limited to 512 MB, a JSON file to 64 MB as it is read into memory as a whole:
+
+```yaml
+Muensmedia:
+  PartialContentExport:
+    maximumUnpackedSize: 536870912
+    maximumJsonSize: 67108864
+```
+
+ZIP, TAR and TAR.GZ hold the same files which `content:export` writes, so unpacked they can be imported with
+`content:import`. JSON is `content.json` with the assets as base64 below `files`. A `content.json` written by
+`content:export` can be uploaded as it is, without its assets.
+
+The module needs `kiltau/module-ui`, which Composer installs with this package.
+
 ## Upgrading from Neos 8
 
 Upgrade the installation with the migration of Neos (`site:exportLegacyData` and `site:importAll`). Version 2 does not
